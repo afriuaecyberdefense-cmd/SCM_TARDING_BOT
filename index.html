@@ -192,6 +192,35 @@
             border-color: var(--accent-blue);
         }
 
+        /* Symbol Select Styling */
+        .symbol-select {
+            width: 100%;
+            padding: 0.5rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .symbol-select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .symbol-select option {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 0.5rem;
+        }
+
+        .symbol-select optgroup {
+            background-color: var(--bg-card);
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
         .toggle-switch {
             display: flex;
             align-items: center;
@@ -515,6 +544,46 @@
             background-color: #dc2626;
         }
 
+        /* Symbol Ticker */
+        .symbol-ticker {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .ticker-item {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-card);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+
+        .ticker-item:hover {
+            background-color: var(--border-color);
+            border-color: var(--accent-blue);
+        }
+
+        .ticker-item.active {
+            background-color: rgba(59, 130, 246, 0.2);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .ticker-item .price {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
         /* Responsive */
         @media (max-width: 1024px) {
             .container {
@@ -598,6 +667,47 @@
         .strategy-info li {
             margin-bottom: 0.25rem;
         }
+
+        /* Live Prices Widget */
+        .live-prices {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-card {
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .price-card .pair {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .price-card .value {
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .price-card .change {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .price-card .change.positive {
+            color: var(--accent-green);
+        }
+
+        .price-card .change.negative {
+            color: var(--accent-red);
+        }
     </style>
 <base target="_blank">
 </head>
@@ -643,23 +753,130 @@
                     <label class="setting-label">Account ID</label>
                     <input type="text" class="setting-input" placeholder="Enter account ID" id="accountId">
                 </div>
+                
+                <!-- FOREX SYMBOLS DROPDOWN -->
                 <div class="setting-group">
-                    <label class="setting-label">Symbol</label>
-                    <input type="text" class="setting-input" value="EURUSD" id="symbol">
+                    <label class="setting-label">Trading Symbol</label>
+                    <select class="symbol-select" id="symbol">
+                        <optgroup label="🔥 Major Pairs">
+                            <option value="EURUSD" selected>EURUSD - Euro / US Dollar</option>
+                            <option value="GBPUSD">GBPUSD - British Pound / US Dollar</option>
+                            <option value="USDJPY">USDJPY - US Dollar / Japanese Yen</option>
+                            <option value="USDCHF">USDCHF - US Dollar / Swiss Franc</option>
+                            <option value="AUDUSD">AUDUSD - Australian Dollar / US Dollar</option>
+                            <option value="USDCAD">USDCAD - US Dollar / Canadian Dollar</option>
+                            <option value="NZDUSD">NZDUSD - New Zealand Dollar / US Dollar</option>
+                        </optgroup>
+                        <optgroup label="📊 Cross Pairs (Minors)">
+                            <option value="EURGBP">EURGBP - Euro / British Pound</option>
+                            <option value="EURJPY">EURJPY - Euro / Japanese Yen</option>
+                            <option value="EURCHF">EURCHF - Euro / Swiss Franc</option>
+                            <option value="EURAUD">EURAUD - Euro / Australian Dollar</option>
+                            <option value="EURCAD">EURCAD - Euro / Canadian Dollar</option>
+                            <option value="EURNZD">EURNZD - Euro / New Zealand Dollar</option>
+                            <option value="GBPJPY">GBPJPY - British Pound / Japanese Yen</option>
+                            <option value="GBPCHF">GBPCHF - British Pound / Swiss Franc</option>
+                            <option value="GBPAUD">GBPAUD - British Pound / Australian Dollar</option>
+                            <option value="GBPCAD">GBPCAD - British Pound / Canadian Dollar</option>
+                            <option value="AUDJPY">AUDJPY - Australian Dollar / Japanese Yen</option>
+                            <option value="AUDCHF">AUDCHF - Australian Dollar / Swiss Franc</option>
+                            <option value="AUDCAD">AUDCAD - Australian Dollar / Canadian Dollar</option>
+                            <option value="CADJPY">CADJPY - Canadian Dollar / Japanese Yen</option>
+                            <option value="CADCHF">CADCHF - Canadian Dollar / Swiss Franc</option>
+                            <option value="CHFJPY">CHFJPY - Swiss Franc / Japanese Yen</option>
+                            <option value="NZDJPY">NZDJPY - NZ Dollar / Japanese Yen</option>
+                            <option value="NZDCHF">NZDCHF - NZ Dollar / Swiss Franc</option>
+                            <option value="NZDCAD">NZDCAD - NZ Dollar / Canadian Dollar</option>
+                        </optgroup>
+                        <optgroup label="🌟 Exotic Pairs">
+                            <option value="USDSGD">USDSGD - US Dollar / Singapore Dollar</option>
+                            <option value="USDHKD">USDHKD - US Dollar / Hong Kong Dollar</option>
+                            <option value="USDTRY">USDTRY - US Dollar / Turkish Lira</option>
+                            <option value="USDMXN">USDMXN - US Dollar / Mexican Peso</option>
+                            <option value="USDZAR">USDZAR - US Dollar / South African Rand</option>
+                            <option value="USDNOK">USDNOK - US Dollar / Norwegian Krone</option>
+                            <option value="USDSEK">USDSEK - US Dollar / Swedish Krona</option>
+                            <option value="USDDKK">USDDKK - US Dollar / Danish Krone</option>
+                            <option value="USDPLN">USDPLN - US Dollar / Polish Zloty</option>
+                            <option value="EURTRY">EURTRY - Euro / Turkish Lira</option>
+                            <option value="GBPTRY">GBPTRY - British Pound / Turkish Lira</option>
+                        </optgroup>
+                        <optgroup label="🥇 Commodities">
+                            <option value="XAUUSD">XAUUSD - Gold / US Dollar</option>
+                            <option value="XAGUSD">XAGUSD - Silver / US Dollar</option>
+                            <option value="USOIL">USOIL - US Crude Oil</option>
+                            <option value="UKOIL">UKOIL - Brent Crude Oil</option>
+                        </optgroup>
+                        <optgroup label="📈 Indices">
+                            <option value="US30">US30 - Dow Jones 30</option>
+                            <option value="US100">US100 - NASDAQ 100</option>
+                            <option value="US500">US500 - S&P 500</option>
+                            <option value="UK100">UK100 - FTSE 100</option>
+                            <option value="DE30">DE30 - DAX 30</option>
+                            <option value="JP225">JP225 - Nikkei 225</option>
+                        </optgroup>
+                        <optgroup label="₿ Crypto">
+                            <option value="BTCUSD">BTCUSD - Bitcoin / USD</option>
+                            <option value="ETHUSD">ETHUSD - Ethereum / USD</option>
+                            <option value="LTCUSD">LTCUSD - Litecoin / USD</option>
+                            <option value="XRPUSD">XRPUSD - Ripple / USD</option>
+                        </optgroup>
+                    </select>
                 </div>
+
                 <div class="setting-group">
                     <label class="setting-label">Timeframe</label>
                     <select class="setting-input" id="timeframe">
-                        <option value="1m">1 Minute</option>
-                        <option value="5m">5 Minutes</option>
-                        <option value="15m" selected>15 Minutes</option>
-                        <option value="1h">1 Hour</option>
-                        <option value="4h">4 Hours</option>
+                        <option value="1m">1 Minute (M1)</option>
+                        <option value="5m">5 Minutes (M5)</option>
+                        <option value="15m" selected>15 Minutes (M15)</option>
+                        <option value="30m">30 Minutes (M30)</option>
+                        <option value="1h">1 Hour (H1)</option>
+                        <option value="4h">4 Hours (H4)</option>
+                        <option value="1d">Daily (D1)</option>
+                        <option value="1w">Weekly (W1)</option>
                     </select>
                 </div>
                 <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="connect()">
                     Connect
                 </button>
+            </div>
+
+            <!-- Live Prices Widget -->
+            <div class="card">
+                <div class="card-title">Live Market Prices</div>
+                <div class="live-prices" id="livePrices">
+                    <div class="price-card">
+                        <div class="pair">EURUSD</div>
+                        <div class="value" id="price-EURUSD">1.0850</div>
+                        <div class="change positive">+0.12%</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="pair">GBPUSD</div>
+                        <div class="value" id="price-GBPUSD">1.2640</div>
+                        <div class="change negative">-0.08%</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="pair">USDJPY</div>
+                        <div class="value" id="price-USDJPY">149.20</div>
+                        <div class="change positive">+0.25%</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="pair">XAUUSD</div>
+                        <div class="value" id="price-XAUUSD">2035.50</div>
+                        <div class="change positive">+0.45%</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="pair">US30</div>
+                        <div class="value" id="price-US30">38500</div>
+                        <div class="change positive">+0.32%</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="pair">BTCUSD</div>
+                        <div class="value" id="price-BTCUSD">51200</div>
+                        <div class="change negative">-1.20%</div>
+                    </div>
+                </div>
             </div>
 
             <!-- Strategy Settings -->
@@ -861,6 +1078,7 @@
                         <thead>
                             <tr>
                                 <th>Time</th>
+                                <th>Symbol</th>
                                 <th>Strategy</th>
                                 <th>Type</th>
                                 <th>Entry</th>
@@ -870,7 +1088,7 @@
                         </thead>
                         <tbody id="tradeHistory">
                             <tr>
-                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                                <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
                                     No trades yet. Connect to start trading.
                                 </td>
                             </tr>
@@ -892,17 +1110,25 @@
     <script>
         let currentStrategy = 'smc';
         let isConnected = false;
+        let currentSymbol = 'EURUSD';
+
+        // Symbol change handler
+        document.getElementById('symbol').addEventListener('change', function(e) {
+            currentSymbol = e.target.value;
+            log(`Symbol changed to ${currentSymbol}`, 'info');
+            if(isConnected) {
+                updateSignal();
+            }
+        });
 
         function selectStrategy(strategy) {
             currentStrategy = strategy;
             
-            // Update buttons
             document.querySelectorAll('.strategy-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             event.target.closest('.strategy-btn').classList.add('active');
             
-            // Show/hide settings
             if (strategy === 'smc') {
                 document.getElementById('smcSettings').style.display = 'block';
                 document.getElementById('swingSettings').style.display = 'none';
@@ -929,29 +1155,48 @@
         function connect() {
             const token = document.getElementById('apiToken').value;
             const accountId = document.getElementById('accountId').value;
+            const symbol = document.getElementById('symbol').value;
             
             if (!token || !accountId) {
                 log('Please enter API credentials', 'error');
                 return;
             }
             
-            log('Connecting to MetaApi...', 'info');
+            log(`Connecting to MetaApi for ${symbol}...`, 'info');
             
-            // Simulate connection (replace with actual MetaApi connection)
             setTimeout(() => {
                 isConnected = true;
                 document.getElementById('connectionDot').classList.remove('disconnected');
-                document.getElementById('connectionText').textContent = 'Connected to MetaApi';
-                document.getElementById('chartArea').innerHTML = '<div style="padding: 2rem;">Live chart streaming...</div>';
-                log('Successfully connected to MetaApi', 'success');
+                document.getElementById('connectionText').textContent = `Connected - ${symbol}`;
+                document.getElementById('chartArea').innerHTML = `<div style="padding: 2rem;">Live chart for ${symbol} streaming...</div>`;
+                log(`Successfully connected to MetaApi - Trading ${symbol}`, 'success');
                 updateSignal();
+                startPriceUpdates();
             }, 1500);
+        }
+
+        function startPriceUpdates() {
+            // Simulate live price updates
+            setInterval(() => {
+                if(!isConnected) return;
+                
+                const symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'US30', 'BTCUSD'];
+                symbols.forEach(sym => {
+                    const element = document.getElementById(`price-${sym}`);
+                    if(element) {
+                        let currentPrice = parseFloat(element.textContent);
+                        let change = (Math.random() - 0.5) * 0.001;
+                        let newPrice = (currentPrice + change).toFixed(sym === 'XAUUSD' ? 2 : sym === 'BTCUSD' ? 0 : 4);
+                        element.textContent = newPrice;
+                    }
+                });
+            }, 2000);
         }
 
         function updateSignal() {
             if (!isConnected) return;
             
-            // Simulate signal generation based on strategy
+            const symbol = document.getElementById('symbol').value;
             const signalType = document.getElementById('signalType');
             const signalDetails = document.getElementById('signalDetails');
             const signalReason = document.getElementById('signalReason');
@@ -963,37 +1208,36 @@
             actionButtons.style.display = 'flex';
             
             if (currentStrategy === 'smc') {
-                signalStrategy.textContent = 'SMC Strategy Active';
+                signalStrategy.textContent = `SMC Strategy - ${symbol}`;
                 signalType.textContent = 'BUY';
                 signalType.className = 'signal-type buy';
                 document.getElementById('entryPrice').textContent = '1.0850';
                 document.getElementById('slPrice').textContent = '1.0820';
                 document.getElementById('tpPrice').textContent = '1.0910';
-                document.getElementById('reasonText').textContent = 'Bullish CHoCH + Order Block Retest + Liquidity Sweep';
+                document.getElementById('reasonText').textContent = `Bullish CHoCH + Order Block Retest on ${symbol}`;
             } else {
-                signalStrategy.textContent = 'Swing Strategy Active (RSI Divergence)';
+                signalStrategy.textContent = `Swing Strategy - ${symbol} (RSI Divergence)`;
                 
-                // Simulate RSI check
-                const rsi = 28; // Example oversold
+                const rsi = Math.floor(Math.random() * 100);
                 document.getElementById('rsiValue').textContent = rsi;
                 document.getElementById('rsiValue').className = rsi < 30 ? 'rsi-value oversold' : rsi > 70 ? 'rsi-value overbought' : 'rsi-value';
                 
                 if (rsi < 30) {
                     signalType.textContent = 'BUY';
                     signalType.className = 'signal-type buy';
-                    document.getElementById('reasonText').textContent = 'Bullish Divergence + RSI below 30 (Oversold)';
+                    document.getElementById('reasonText').textContent = `Bullish Divergence + RSI ${rsi} below 30 (Oversold)`;
                     document.getElementById('zone30').classList.add('active');
                     document.getElementById('zone70').classList.remove('active');
                 } else if (rsi > 70) {
                     signalType.textContent = 'SELL';
                     signalType.className = 'signal-type sell';
-                    document.getElementById('reasonText').textContent = 'Bearish Divergence + RSI above 70 (Overbought)';
+                    document.getElementById('reasonText').textContent = `Bearish Divergence + RSI ${rsi} above 70 (Overbought)`;
                     document.getElementById('zone70').classList.add('active');
                     document.getElementById('zone30').classList.remove('active');
                 } else {
                     signalType.textContent = 'WAIT';
                     signalType.className = 'signal-type neutral';
-                    document.getElementById('reasonText').textContent = 'Waiting for RSI to reach extreme levels (30 or 70)';
+                    document.getElementById('reasonText').textContent = `RSI ${rsi} - Waiting for extreme levels (30 or 70)`;
                     document.getElementById('zone30').classList.remove('active');
                     document.getElementById('zone70').classList.remove('active');
                 }
@@ -1012,12 +1256,13 @@
             
             const type = document.getElementById('signalType').textContent;
             const entry = document.getElementById('entryPrice').textContent;
+            const symbol = document.getElementById('symbol').value;
             
-            log(`Executing ${type} trade at ${entry}...`, 'info');
+            log(`Executing ${type} trade on ${symbol} at ${entry}...`, 'info');
             
             setTimeout(() => {
-                log('Trade executed successfully', 'success');
-                addTradeToHistory(type, entry);
+                log(`Trade executed successfully on ${symbol}`, 'success');
+                addTradeToHistory(type, entry, symbol);
             }, 1000);
         }
 
@@ -1026,7 +1271,7 @@
             updateSignal();
         }
 
-        function addTradeToHistory(type, entry) {
+        function addTradeToHistory(type, entry, symbol) {
             const tbody = document.getElementById('tradeHistory');
             const now = new Date().toLocaleTimeString();
             const profit = (Math.random() * 100 - 30).toFixed(2);
@@ -1034,7 +1279,6 @@
             const strategy = currentStrategy === 'smc' ? 'SMC' : 'Swing';
             const strategyClass = currentStrategy === 'smc' ? 'badge-smc' : 'badge-swing';
             
-            // Clear "no trades" message if exists
             if (tbody.children[0] && tbody.children[0].children.length === 1) {
                 tbody.innerHTML = '';
             }
@@ -1042,6 +1286,7 @@
             const row = `
                 <tr>
                     <td>${now}</td>
+                    <td><strong>${symbol}</strong></td>
                     <td><span class="badge ${strategyClass}">${strategy}</span></td>
                     <td><span class="badge badge-${type.toLowerCase()}">${type}</span></td>
                     <td>${entry}</td>
@@ -1063,7 +1308,6 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        // Auto-refresh every 30 seconds if connected
         setInterval(() => {
             if (isConnected) {
                 updateSignal();
